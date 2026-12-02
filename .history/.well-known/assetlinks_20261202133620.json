@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.aprender_html_css_java.twa",
+        "sha256_cert_fingerprints": ["7F:20:DF:DE:CB:DA:C8:19:07:9F:2C:16:46:8A:5B:D6:34:FB:32:7F:18:FC:FB:78:7E:83:01:D5:73:85:F2:54"]
+      }
+    }]

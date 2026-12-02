@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff69b4">
+<title>Sanrio World</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--rosa:#ff69b4;--fundo:#ffc0cb;--tx:#2a1a22;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,serif;font-weight:bold;-webkit-tap-highlight-color:transparent;background:var(--fundo);color:var(--tx);overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.h{position:absolute;bottom:-50px;width:var(--s);height:var(--s);background:var(--k);opacity:0;transform:rotate(-45deg);animation:sobe var(--t) linear infinite;animation-delay:var(--d)}
+.h::before,.h::after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:inherit}
+.h::before{top:-50%;left:0}.h::after{left:50%;top:0}
+@keyframes sobe{0%{transform:translate(0,0) rotate(-45deg);opacity:0}10%{opacity:.85}30%{transform:translate(35px,-35vh) rotate(-35deg)}60%{transform:translate(-30px,-70vh) rotate(-55deg)}90%{opacity:.85}100%{transform:translate(20px,-115vh) rotate(-45deg);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:clamp(16px,4vw,28px) 18px}
+.pill{display:inline-block;margin:0 0 14px;padding:10px 36px;font:italic bold 1.35rem Arial,sans-serif;color:#fff;background:linear-gradient(110deg,#ff69b4 30%,#ffa6d3 50%,#ff69b4 70%) 0 0/250% 100%;border:2px solid #222;border-radius:22px;box-shadow:3px 4px 0 #222;animation:brilho 4s linear infinite;transition:transform .25s}
+.pill:hover{transform:rotate(-2deg) scale(1.06)}
+@keyframes brilho{to{background-position:-250% 0}}
+.topo{text-align:center;padding-top:18px}
+.topo .pill{font-size:clamp(1.8rem,6vw,2.4rem);padding:12px 48px}
+.sec{display:grid;grid-template-columns:1fr 220px;gap:30px;align-items:start;margin-bottom:44px}
+.sec p{text-align:justify;margin:0;line-height:1.5}
+
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.js .rv.on{opacity:1;transform:none}
+.foto,.ph{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:2px solid #222;border-radius:18px;box-shadow:5px 6px 0 #222}
+.ph{display:flex;align-items:center;justify-content:center;font:italic bold 3.2rem Arial,sans-serif;color:#fff;text-shadow:2px 3px 0 #222a}
+.sec .foto,.sec .ph{animation:flut 4s ease-in-out infinite}
+@keyframes flut{50%{transform:translateY(-10px) rotate(2deg)}}
+.barra{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px}
+#busca{flex:1;min-width:200px;padding:12px 20px;font:bold 1rem Georgia,serif;border:2px solid #222;border-radius:99px;background:#fff;outline:none;box-shadow:3px 4px 0 #222}
+#busca:focus{background:#fff0f7}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;perspective:900px}@media(min-width:700px){#grade{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;padding:12px;text-align:center;background:#fff;border:2px solid #222;border-radius:22px;box-shadow:4px 5px 0 #222;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .2s;animation:entra .6s backwards;animation-delay:calc(var(--i)*60ms)}
+.card:hover,.card:focus-visible{box-shadow:8px 10px 0 #222}
+.card .foto,.card .ph{box-shadow:none}
+.card b{display:block;margin-top:10px;padding:6px;font:italic bold 1.05rem Arial,sans-serif;color:#fff;background:var(--rosa);border:2px solid #222;border-radius:14px}
+.card small{display:block;margin-top:6px}
+@keyframes entra{from{opacity:0;transform:translateY(40px) scale(.8)}}
+dialog{width:min(760px,94vw);max-height:90dvh;padding:0;overflow:auto;background:var(--fundo);color:var(--tx);border:2px solid #222;border-radius:26px;box-shadow:8px 9px 0 #222}
+dialog[open]{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+dialog::backdrop{background:#ff69b455;backdrop-filter:blur(4px)}
+.in{display:grid;grid-template-columns:1fr 230px;gap:22px;padding:24px}
+
+.in p{text-align:justify;margin:0;line-height:1.5}
+.in ul{margin:0;padding-left:20px;line-height:1.5}
+.tag{display:inline-block;margin:16px 0 8px;padding:4px 16px;font:italic bold .95rem Arial,sans-serif;color:#fff;background:var(--rosa);border:2px solid #222;border-radius:14px}
+.fatos{display:flex;flex-wrap:wrap;gap:8px}
+.fatos span{padding:5px 14px;background:#fff;border:2px solid #222;border-radius:99px;font-size:.9rem}
+.im{align-self:start;padding:12px;background:linear-gradient(160deg,var(--c0),var(--c1));border:2px solid #222;border-radius:20px}
+.im .foto,.im .ph{box-shadow:none}
+.sw{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.sw i{width:34px;height:34px;border:2px solid #222;border-radius:50%;transition:transform .2s}
+.sw i:hover{transform:scale(1.3)}
+.x{position:absolute;top:12px;right:14px;width:44px;height:44px;font:bold 1rem Arial,sans-serif;color:#fff;background:var(--rosa);border:2px solid #222;border-radius:50%;cursor:pointer;z-index:2}
+.p{position:fixed;width:10px;height:10px;background:#ff69b4;border-radius:50%;pointer-events:none;z-index:99;animation:est .8s ease-out forwards}
+@keyframes est{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+/* ===== MODO CELULAR (Android/iOS): html[data-plat=mobile] ===== */
+html[data-plat=mobile] body{font-size:14px}
+html[data-plat=mobile] .wrap{padding:12px 12px 20px}
+html[data-plat=mobile] .topo{padding-top:4px}
+html[data-plat=mobile] .topo .pill{font-size:1.5rem;padding:8px 30px}
+html[data-plat=mobile] .pill{padding:6px 20px;font-size:1.05rem;margin-bottom:8px;box-shadow:2px 3px 0 #222}
+html[data-plat=mobile] .sec{grid-template-columns:1fr 104px;gap:12px;margin-bottom:22px}
+html[data-plat=mobile] .sec>div:only-child{grid-column:1/-1}
+html[data-plat=mobile] .sec p{line-height:1.4}
+html[data-plat=mobile] .sec .foto,html[data-plat=mobile] .sec .ph{border-radius:12px;box-shadow:3px 4px 0 #222}
+html[data-plat=mobile] #grade{grid-template-columns:repeat(3,1fr);gap:10px}
+html[data-plat=mobile] .card{padding:6px;border-radius:14px;box-shadow:2px 3px 0 #222}
+html[data-plat=mobile] .card b{margin-top:6px;padding:3px 2px;font-size:.72rem;border-radius:9px}
+html[data-plat=mobile] .card small{display:none}
+html[data-plat=mobile] .card .foto,html[data-plat=mobile] .card .ph{border-radius:10px}
+html[data-plat=mobile] .ph{font-size:1.5rem}
+html[data-plat=mobile] #busca{min-width:0;padding:9px 14px;font-size:.9rem}
+html[data-plat=mobile] dialog{width:100vw;max-width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:20px 20px 0 0}
+html[data-plat=mobile] dialog[open]{animation:ficha .3s ease-out}
+html[data-plat=mobile] .in{grid-template-columns:1fr;gap:12px;padding:52px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+html[data-plat=mobile] .im{order:-1;padding:8px}
+html[data-plat=mobile] .im .foto,html[data-plat=mobile] .im .ph{max-width:150px;margin:auto}
+html[data-plat=mobile] .tag{margin:10px 0 6px;font-size:.8rem}
+html[data-plat=mobile] .fatos span{font-size:.78rem;padding:3px 10px}
+html[data-plat=mobile] .x{top:8px;right:10px;width:40px;height:40px}
+@keyframes ficha{from{transform:translateY(100%)}}
+footer{text-align:center;padding:10px 0 30px;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="wrap">
+<div class="topo"><span class="pill">Sanrio World</span></div>
+<section class="sec rv"><div><span class="pill">Hello Kitty</span>
+<p>A Hello Kitty foi criada em 1974 pela empresa japonesa Sanrio, com traços da designer Yuko Shimizu (e posteriormente desenvolvida por outras artistas da marca, como Yuko Yamaguchi). A personagem nasceu para estampar itens fofos e acessíveis, mas virou um fenômeno global da cultura kawaii e do soft power japonês.</p></div><div id="heroi"></div></section>
+<section class="sec rv"><div><span class="pill">Sanrio</span>
+<p>É uma empresa japonesa de entretenimento e licenciamento, mundialmente famosa por ser a criadora da Hello Kitty e de mais de 450 personagens do universo kawaii ("fofo" em japonês).</p></div></section>
+<section><span class="pill">Personagens</span>
+<div class="barra"><input id="busca" type="search" placeholder="Buscar personagem..." aria-label="Buscar personagem"><span id="cont"></span></div>
+<div id="grade"></div></section>
+<footer>Fichas baseadas em perfis da Sanrio. Paletas e estilos são interpretações visuais. Sanrio e seus personagens pertencem aos seus donos.</footer>
+</div>
+<dialog id="ficha"></dialog>
+<script>
+document.documentElement.classList.add("js");
+let PLAT="desktop";
+const detectar=()=>{PLAT=(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||innerWidth<700||(navigator.maxTouchPoints>1&&innerWidth<1000))?"mobile":"desktop";document.documentElement.dataset.plat=PLAT};
+detectar();addEventListener("resize",detectar);
+const P=[
+{n:"Hello Kitty",b:"1º de novembro",d:"1974",o:"Subúrbios de Londres, Inglaterra",h:"Alegre, gentil e sociável. Gosta de fazer amizades, preparar biscoitos e tocar piano. Sonha em ser pianista ou poetisa e adora a torta de maçã da mãe. Tem uma irmã gêmea, Mimmy.",a:["Corpo branco de proporções simples","Cabeça grande e olhos pretos ovais","Nariz amarelo e três bigodes de cada lado","Laço vermelho na orelha esquerda","Sem boca visível no design clássico"],c:["#ffffff","#e60026","#ffd23f","#ffb6c9"],s:"Minimalista, fundo claro, vermelho como destaque, formas arredondadas e bastante espaço negativo.",x:"Mimmy, pais, Dear Daniel, gostos e sonhos."},
+{n:"My Melody",b:"18 de janeiro",d:"1975",o:"Mary Land",h:"Coelhinha sincera, alegre e gentil. Cuida do irmão mais novo, guarda o capuz feito pela avó, gosta de fazer biscoitos com a mãe e sonha em ter uma loja de doces.",a:["Coelhinha branca","Capuz rosa com orelhas compridas","Rosto arredondado e olhos pequenos","Roupas e acessórios delicados"],c:["#ffc1d6","#ffffff","#ff8fb1"],s:"Romântica e delicada, tons rosados, florais discretos e cantos bem arredondados.",x:"Amizade com My Sweet Piano e a rivalidade (leve) com Kuromi."},
+{n:"Kuromi",b:"31 de outubro",d:"2005",o:"Rival autodeclarada de My Melody",h:"Travessa, determinada e independente. Apesar do visual rebelde, tem um lado romântico: escreve em seu diário e lê histórias de amor, sem ligar para a opinião alheia.",a:["Capuz preto com pontas de bobo da corte","Crânio rosa na frente","Rosto branco e olhos escuros","Cauda fina com ponta","Acessórios pretos e rosa"],c:["#1f1b2e","#7a3cff","#ff4fa3"],s:"Dark kawaii: fundo grafite, roxo, rosa vibrante, brilhos e contrastes fortes.",x:"Diário, acessórios e relação com My Melody."},
+{n:"Cinnamoroll",b:"6 de março",d:"2002 (primeiros produtos)",o:"Nuvens distantes no céu",h:"Cachorrinho branco encontrado por uma funcionária do Café Cinnamon, onde virou mascote. Tranquilo, tímido e amigável, voa batendo as grandes orelhas.",a:["Corpo branco e arredondado","Orelhas muito compridas","Olhos azuis e bochechas rosadas","Cauda enrolada como rolinho de canela"],c:["#cfe9ff","#ffffff","#8ec8ff","#ffc9d9"],s:"Celestial: azuis suaves, nuvens, gradientes claros e animações leves de flutuação.",x:"Café Cinnamon, voo, origem nas nuvens e sonho de ser chef."},
+{n:"Pompompurin",b:"16 de abril",d:"1996",o:"Golden Retriever",h:"Cachorro tranquilo que gosta de descansar sem pressa. Coleciona sapatos e ama o pudim feito pela mãe. A boina marrom é sua marca registrada.",a:["Corpo amarelo-claro","Orelhas caídas e focinho discreto","Olhos pequenos","Boina marrom"],c:["#ffe58a","#fff4cf","#8b5a2b"],s:"Acolhedor, com referências a cafeterias e sobremesas, amarelo pastel, creme e marrom.",x:"Boina, coleção de sapatos, comida favorita e amigos."},
+{n:"Pochacco",b:"29 de fevereiro",d:"1989",o:"Cachorro",h:"Curioso, um pouco desajeitado e adora passear. É prestativo e às vezes se mete em confusão por curiosidade. Gosta de esportes, brincadeiras e sorvete de banana.",a:["Corpo branco","Orelhas pretas e caídas","Rosto redondo e focinho pequeno","Roupas esportivas em várias ilustrações"],c:["#ffffff","#222222","#4aa3ff"],s:"Esportivo e moderno, branco, preto e azul, com formas dinâmicas que lembram movimento.",x:"Esportes, origem e personalidade curiosa."},
+{n:"Keroppi",b:"10 de julho",d:"1988",o:"Sapo, do Lago Donut",h:"Aventureiro, animado e meio desastrado. Mora numa casa em uma ilha do Lago Donut. Gosta de cantar e nadar, mas prefere nadar crawl a nadar como sapo.",a:["Corpo verde e barriga branca","Olhos grandes e circulares","Boca vermelha","Silhueta simples e simétrica"],c:["#4cc35a","#7fd8ff","#ffffff","#e8353a"],s:"Natural: verde, azul e branco, com lagoas, vegetação e água.",x:"Lago Donut, irmãos trigêmeos, habilidades e hobbies."},
+{n:"Badtz-Maru",b:"1º de abril",d:"1993",o:"Pinguim",h:"Pinguim travesso e teimoso, de comportamento irreverente. Sonha em ser presidente de uma empresa. Apesar do ar mal-humorado, a Sanrio diz que ele tem bom coração.",a:["Corpo preto e rosto branco","Bico amarelo","Olhos pequenos","Penas pontudas no alto da cabeça"],c:["#111111","#ffffff","#ffd400"],s:"Urbano e contrastante, fundos escuros, títulos fortes e composições ousadas.",x:"Sonho profissional, família e o bichinho Pochi."},
+{n:"Gudetama",b:"Todos os dias",d:"2013",o:"Ovo preguiçoso",h:"Um ovo sem disposição para fazer qualquer coisa. Preguiça, desânimo e vontade de ficar descansando fazem dele uma das propostas mais diferentes da Sanrio.",a:["Gema amarela","Corpo de aparência mole","Olhos e boca pequenos","Aparece com bacon e outros acompanhamentos"],c:["#ffd84a","#ffffff","#f3f0e8"],s:"Minimalista, muito espaço negativo, amarelo e branco, textos curtos e clima de descanso.",x:"Conceito, personalidade e variações visuais."},
+{n:"Little Twin Stars",b:"24 de dezembro",d:"1975",o:"Estrela da Compaixão, Nuvem dos Sonhos",h:"Os gêmeos Kiki e Lala. Kiki, o caçula, é curioso e brincalhão; Lala, a mais velha, é tímida e chorona. Ambos sonham em ser estrelas brilhantes como os pais.",a:["Kiki: cabelo azul-claro","Lala: cabelo rosa","Roupas claras e delicadas","Elementos de estrelas"],c:["#ffc2e0","#b9d9ff","#d9c2ff"],s:"Celestial: degradês, estrelas, brilhos sutis em rosa, azul e lilás.",x:"Os dois como personagens individuais e conectados, com sonhos e objetos especiais."},
+{n:"Chococat",b:"10 de maio",d:"1996",o:"Gato",h:"Gatinho preto curioso e animado, interessado em novidades. Os bigodes funcionam como antenas e captam informações sobre coisas interessantes e perigosas.",a:["Corpo preto e rosto arredondado","Olhos escuros","Bigodes destacados","Nariz cor de chocolate"],c:["#1c1c1c","#ffffff","#6b4226"],s:"Elegante e minimalista, preto, branco e marrom, com toques de tecnologia e descoberta.",x:"Bigodes especiais, curiosidade, comidas e hobbies."},
+{n:"Aggretsuko",b:"6 de novembro",d:"2015",o:"Panda-vermelha",h:"Retsuko trabalha na contabilidade da Carrier Man Trading. Quando a frustração acumula, vai ao karaokê cantar death metal. Fala de pressão no trabalho, convívio social e expressão de sentimentos.",a:["Pelagem vermelha e branca","Orelhas pequenas","Olhos escuros","Expressões faciais marcantes"],c:["#e0352b","#111111","#ffffff","#888888"],s:"Urbano e editorial: vermelho, preto, branco e cinza, tipografia forte e contraste entre calma e intensidade.",x:"Trabalho, música, personalidade e universo da série."},
+{n:"Tuxedosam",b:"12 de maio",d:"1979",o:"Ilha Tuxedo, Antártida",h:"Pinguim elegante, meio desajeitado e guloso. Tem 365 gravatas-borboleta, uma para cada dia do ano. Estudou no Reino Unido e fala inglês fluentemente, segundo a biografia oficial.",a:["Corpo azul e barriga branca","Bico amarelo","Gravata-borboleta","Silhueta arredondada"],c:["#2457a6","#ffffff","#d4af37"],s:"Clássico: azul, branco e dourado, com cartões que lembram etiquetas e convites.",x:"Coleção de gravatas, irmãos Pam e Tam e o amigo Chip."},
+{n:"Hangyodon",b:"14 de março",d:"1985",o:"China (criatura marinha)",h:"Gosta de fazer as pessoas rirem, mas é um romântico meio solitário. Sonha em ser herói, embora os planos nem sempre deem certo. Sua grande amiga é Sayuri, uma polvo.",a:["Corpo azul e cabeça larga","Boca grande e expressiva","Olhos pequenos"],c:["#2b7fd1","#3cc8c0","#ffffff"],s:"Oceânico: azul, turquesa e branco, com ondas e texturas aquáticas.",x:"Sonho de ser herói, humor e amizade com Sayuri."},
+{n:"My Sweet Piano",b:"6 de julho",d:"1980",o:"Ovelha",h:"Amiga de My Melody. (O texto-fonte foi cortado aqui; complete com o restante da biografia.)",a:["Ovelha","Detalhes a completar"],c:["#ffb3d1","#ffffff","#ffe0ec"],s:"Delicado e musical, rosa claro e branco (sugestão provisória).",x:"Amizade com My Melody."}
+];
+const g=document.getElementById("grade"),f=document.getElementById("ficha");
+const slug=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const EXT=["png","jpg","jpeg","webp"];
+const ini=n=>n.split(/[\s-]+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+/* Imagens: o site usa os arquivos da pasta imagens/ (nome-do-personagem.png).
+   Se quiser usar um link, adicione aqui, ex.: "Gudetama":"https://..." */
+const imagens={};
+const foto=p=>{const u=imagens[p.n];return `<img class="foto" src="${u||`imagens/${slug(p.n)}.png`}" referrerpolicy="no-referrer" alt="Imagem de ${p.n}" data-i="${u?-1:0}" data-n="${p.n}" data-a="${p.c[0]}" data-b="${p.c[1]||p.c[0]}" onerror="falha(this)">`};
+function falha(im){const i=+im.dataset.i+1;if(i<EXT.length){im.dataset.i=i;im.src=`imagens/${slug(im.dataset.n)}.${EXT[i]}`;return}
+const d=document.createElement("div");d.className="ph";d.style.background=`linear-gradient(135deg,${im.dataset.a},${im.dataset.b})`;d.textContent=ini(im.dataset.n);im.replaceWith(d)}
+function lista(q=""){g.innerHTML="";let n=0;
+P.forEach((p,i)=>{if(!p.n.toLowerCase().includes(q.toLowerCase()))return;
+const b=document.createElement("button");b.className="card";b.style.setProperty("--i",n++);
+b.innerHTML=`${foto(p)}<b>${p.n}</b><small>Estreia: ${p.d}</small>`;
+b.onclick=()=>abrir(i);
+b.onpointermove=e=>{if(e.pointerType==="touch"||PLAT==="mobile")return;const r=b.getBoundingClientRect();b.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*16+"deg");b.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*16+"deg")};
+b.onpointerleave=()=>{b.style.removeProperty("--rx");b.style.removeProperty("--ry")};
+g.appendChild(b)});
+document.getElementById("cont").textContent=n+" personagens"}
+function abrir(i){const p=P[i];f.style.setProperty("--c0",p.c[0]);f.style.setProperty("--c1",p.c[1]||p.c[0]);
+f.innerHTML=`<div class="in"><button class="x" aria-label="Fechar">X</button>
+<div><span class="pill">${p.n}</span>
+<div class="fatos"><span>Aniversário: ${p.b}</span><span>Estreia: ${p.d}</span><span>Origem: ${p.o}</span></div>
+<h3 class="tag">História e personalidade</h3><p>${p.h}</p>
+<h3 class="tag">Aparência</h3><ul>${p.a.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3 class="tag">Estilo</h3><p>${p.s}</p>
+<h3 class="tag">Mais detalhes</h3><p>${p.x}</p></div>
+<div class="im">${foto(p)}<div class="sw">${p.c.map(x=>`<i style="background:${x}" title="${x}"></i>`).join("")}</div></div></div>`;
+f.querySelector(".x").onclick=()=>f.close();f.showModal()}
+f.addEventListener("click",e=>{if(e.target===f)f.close()});
+document.getElementById("busca").oninput=e=>lista(e.target.value);
+document.getElementById("heroi").innerHTML=foto(P[0]);
+const fx=document.getElementById("fx");
+const COR=["#ff4d9d","#ff85bf","#ffffff","#ff69b4"];const K=PLAT==="mobile"?.7:1;for(let i=0;i<(PLAT==="mobile"?14:26);i++){const h=document.createElement("i");h.className="h";h.style.cssText=`left:${Math.random()*95}%;--s:${(14+Math.random()*18)*K}px;--t:${9+Math.random()*10}s;--d:-${Math.random()*18}s;--k:${COR[i%4]}`;fx.appendChild(h)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.05});setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("on")),2500);
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+addEventListener("click",e=>{for(let i=0;i<8;i++){const s=document.createElement("i");s.className="p";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--dx",(Math.random()-.5)*160+"px");s.style.setProperty("--dy",(Math.random()-.8)*140+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),800)}});
+lista();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

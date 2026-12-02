@@ -142,7 +142,7 @@ P.forEach((p,i)=>{if(!p.n.toLowerCase().includes(q.toLowerCase()))return;
 const b=document.createElement("button");b.className="card";b.style.setProperty("--i",n++);
 b.innerHTML=`${foto(p)}<b>${p.n}</b><small>Estreia: ${p.d}</small>`;
 b.onclick=()=>abrir(i);
-b.onpointermove=e=>{if(e.pointerType==="touch"||PLAT==="mobile")return;const r=b.getBoundingClientRect();b.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*16+"deg");b.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*16+"deg")};
+b.onpointermove=e=>{if(e.pointerType==="touch"||LAT==="mobile")return;const r=b.getBoundingClientRect();b.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*16+"deg");b.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*16+"deg")};
 b.onpointerleave=()=>{b.style.removeProperty("--rx");b.style.removeProperty("--ry")};
 g.appendChild(b)});
 document.getElementById("cont").textContent=n+" personagens"}
